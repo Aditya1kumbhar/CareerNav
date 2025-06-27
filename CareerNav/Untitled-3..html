@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerNav | Astrological Input</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/astronomy-engine@2.1.3/astronomy.js"></script>
+  <style>
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      transition: all 0.3s ease;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body.dark-mode {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background-color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+    body.dark-mode .form-container {
+      background-color: #1e293b;
+    }
+    .toggle-container {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="toggle-container">
+    <button class="btn btn-outline-secondary" onclick="toggleDarkMode()">
+      <i class="fas fa-adjust"></i>
+    </button>
+  </div>
+
+  <div class="container text-center mt-5">
+    <h1>Astrological Inputs</h1>
+    <p class="lead">Optional: Provide birth details to enhance your career insights with astrology.</p>
+  </div>
+
+  <div class="form-container">
+    <form id="astroForm">
+      <div class="mb-3">
+        <label for="birthDate" class="form-label">Date of Birth</label>
+        <input type="date" class="form-control" id="birthDate" required>
+      </div>
+      <div class="mb-3">
+        <label for="birthTime" class="form-label">Time of Birth</label>
+        <input type="time" class="form-control" id="birthTime" required>
+      </div>
+      <div class="mb-3">
+        <label for="birthPlace" class="form-label">Place of Birth</label>
+        <input type="text" class="form-control" id="birthPlace" placeholder="City, Country" required>
+      </div>
+      <div class="mb-3">
+        <label for="zodiac" class="form-label">Your Sun Sign (if known)</label>
+        <select class="form-select" id="zodiac">
+          <option selected disabled>Select your sign</option>
+          <option>Aries</option>
+          <option>Taurus</option>
+          <option>Gemini</option>
+          <option>Cancer</option>
+          <option>Leo</option>
+          <option>Virgo</option>
+          <option>Libra</option>
+          <option>Scorpio</option>
+          <option>Sagittarius</option>
+          <option>Capricorn</option>
+          <option>Aquarius</option>
+          <option>Pisces</option>
+        </select>
+      </div>
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary">Generate Astro Career Insights</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    document.getElementById('astroForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const birthDate = document.getElementById('birthDate').value;
+      const birthTime = document.getElementById('birthTime').value;
+      const birthPlace = document.getElementById('birthPlace').value;
+      const zodiac = document.getElementById('zodiac').value;
+
+      // Astro chart logic placeholder
+      console.log('Astro Input:', { birthDate, birthTime, birthPlace, zodiac });
+
+      // Save to local storage
+      localStorage.setItem('astroData', JSON.stringify({ birthDate, birthTime, birthPlace, zodiac }));
+
+      window.location.href = 'result.html';
+    });
+  </script>
+</body>
+</html>
